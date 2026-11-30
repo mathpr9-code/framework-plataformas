@@ -2,28 +2,33 @@
 
 **Como planejo, construo, protejo, testo e opero plataformas web.** Do problema do cliente até a plataforma publicada, com a segurança dentro de cada fase, e não numa auditoria antes do deploy.
 
+> **In English.** A framework for planning, building, securing, testing and operating web platforms. It starts with a mandatory setup and discovery stage (Etapa 0) and an Excalidraw architecture board with seven fixed columns (users, frontend, edge, backend, async, data, integrations), then runs eleven phases from discovery to production, each with its share of security work. Every architecture choice comes from a catalog of options with its reason and an ADR. The Security Matrix (sections A to R, priorities P0 to P3) turns "it is secure" into evidence and maps to OWASP Top 10:2025, OWASP API Top 10, OWASP LLM Top 10 2026, the OWASP agentic and MCP lists, and Brazil's LGPD. Nothing ships without a signed security review done in a session separate from the build.
+
 > **A arquitetura mais simples que atende vence. Toda escolha tem por quê, para quê e ADR. Todo controle de segurança precisa de evidência.**
 
 O framework tem duas partes que funcionam juntas:
 
 - **O framework de construção** ([`docs/`](docs/)): Etapa 0, as fases de 0 a 10, o catálogo de decisões de arquitetura e o canvas.
-- **A Matriz de Segurança** ([`docs/seguranca/`](docs/seguranca/matriz-de-seguranca.md)): os controles, de A a R, que cada decisão de arquitetura ativa, com prioridade de P0 a P3 e mapeamento para OWASP e LGPD.
+- **A Matriz de Segurança** ([`docs/seguranca/matriz-de-seguranca.md`](docs/seguranca/matriz-de-seguranca.md)): os controles, de A a R, que cada decisão de arquitetura ativa, com prioridade de P0 a P3 e mapeamento para OWASP e LGPD. É também o checklist de segurança dos agentes de IA do [MP-AI](https://github.com/mathpr9-code/MP-AI).
 
-Para plataformas com agente de IA, o desenho do agente segue o [mp-ai-platform](https://github.com/mathpr9-code/mp-ai-platform), e a segurança da plataforma inteira segue a matriz daqui.
+Para plataformas com agente de IA, o desenho do agente segue o [MP-AI](https://github.com/mathpr9-code/MP-AI), e a segurança da plataforma inteira segue a matriz daqui.
 
 ---
 
 ## Sumário
 
-- [Como funciona](#como-funciona)
-- [Princípios](#princípios)
-- [Fases](#fases)
-- [Etapa 0 e o canvas](#etapa-0-e-o-canvas)
-- [Decisões de arquitetura](#decisões-de-arquitetura)
-- [Matriz de Segurança](#matriz-de-segurança)
-- [Testes ofensivos internos](#testes-ofensivos-internos)
-- [Gate final](#gate-final)
-- [Documentação completa](#documentação-completa)
+1. [Como funciona](#como-funciona)
+2. [Princípios](#princípios)
+3. [Fases](#fases)
+4. [Etapa 0 e o canvas](#etapa-0-e-o-canvas)
+5. [Decisões de arquitetura](#decisões-de-arquitetura)
+6. [Matriz de Segurança](#matriz-de-segurança)
+7. [Testes ofensivos internos](#testes-ofensivos-internos)
+8. [Gate final](#gate-final)
+9. [Como usar este repositório](#como-usar-este-repositório)
+10. [Documentação completa](#documentação-completa)
+11. [O que tem aqui](#o-que-tem-aqui)
+12. [Família MP AI Platform](#família-mp-ai-platform)
 
 ---
 
@@ -78,9 +83,9 @@ Cada fase tem a sua parte da Matriz de Segurança. A segurança não espera a Fa
 
 O projeto nasce como uma pasta no VS Code com o quadro dentro, nunca de um quadro em branco. Depois vêm o escopo, as skills, os questionamentos, a estrutura do repositório e os segredos. Por último, o desenho no **Canvas de Arquitetura de Plataforma**: sete colunas fixas (Usuários, Frontend, Borda, Backend, Assíncrono, Dados, Integrações) com o que cada uma decide, o que direciona a escolha e, embaixo de cada coluna, as seções da Matriz de Segurança que ela ativa e o controle que não pode faltar. Nas faixas de baixo: onde roda, cofre, legenda da matriz, testes ofensivos e gate.
 
-![Canvas de Arquitetura de Plataforma](diagramas/canvas-plataforma.svg)
+![Canvas de Arquitetura de Plataforma](docs/architecture/diagrams/canvas-plataforma.png)
 
-O arquivo editável está em [`diagramas/canvas-plataforma.excalidraw`](diagramas/canvas-plataforma.excalidraw). Cada seta do quadro tem um ponto de autorização, e cada peça escolhida diz quais seções da matriz ela ativa. Ver [`docs/01-etapa-0.md`](docs/01-etapa-0.md) e [`docs/05-canvas-e-seguranca-por-decisao.md`](docs/05-canvas-e-seguranca-por-decisao.md).
+O arquivo editável está em [`docs/architecture/diagrams/canvas-plataforma.excalidraw.json`](docs/architecture/diagrams/canvas-plataforma.excalidraw.json) (abre no VS Code com a extensão Excalidraw ou em excalidraw.com); a imagem acima é só a prévia. Cada seta do quadro tem um ponto de autorização, e cada peça escolhida diz quais seções da matriz ela ativa. Ver [`docs/01-etapa-0.md`](docs/01-etapa-0.md) e [`docs/05-canvas-e-seguranca-por-decisao.md`](docs/05-canvas-e-seguranca-por-decisao.md).
 
 ## Decisões de arquitetura
 
@@ -114,7 +119,7 @@ A [matriz](docs/seguranca/matriz-de-seguranca.md) é o que transforma "está seg
 
 **Prioridades:** P0 bloqueia a publicação; P1 é corrigido antes do release ou mitigado por escrito; P2 e P3 entram no plano de melhoria.
 
-**Cobertura mapeada:** OWASP Top 10:2025, OWASP API Security Top 10:2023, OWASP Top 10 para LLM (2026), OWASP Top 10 para aplicações agênticas (2026), OWASP MCP Top 10 e Resolução CD/ANPD nº 15/2024 (comunicação de incidente). A matriz diz onde cada item de cada lista é tratado, para que nada fique sem controle.
+**Cobertura mapeada:** OWASP Top 10:2025, OWASP API Security Top 10:2023, OWASP Top 10 para LLM (2026, com contexto oculto, consumo sem limite, identidade de IA e acesso a humano em canal conversacional), OWASP Top 10 para aplicações agênticas (2026), OWASP MCP Top 10 e Resolução CD/ANPD nº 15/2024 (comunicação de incidente). A matriz diz onde cada item de cada lista é tratado, para que nada fique sem controle.
 
 ## Testes ofensivos internos
 
@@ -131,6 +136,14 @@ Todo achado vira caso na suíte de erros antes da correção. Ver [`docs/10-test
 ## Gate final
 
 Nada vai para produção sem a revisão de segurança assinada, feita em sessão separada da construção, sem o agente de código que escreveu o projeto. A revisão traz nome, data, versão e cada controle P0 conferido com evidência. Ver [`docs/10-testes-e-gate.md`](docs/10-testes-e-gate.md).
+
+## Como usar este repositório
+
+1. **Leia este README e depois [`docs/00-como-funciona.md`](docs/00-como-funciona.md)** para entender as fases e os princípios.
+2. **Comece um projeto pela Etapa 0** ([`docs/01-etapa-0.md`](docs/01-etapa-0.md)): crie a pasta do projeto no VS Code e copie o quadro [`canvas-plataforma.excalidraw.json`](docs/architecture/diagrams/canvas-plataforma.excalidraw.json) para `docs/architecture/diagrams/` dele, com o mesmo nome. Se houver agente de IA, copie também o `canvas-agente.excalidraw.json` do [MP-AI](https://github.com/mathpr9-code/MP-AI).
+3. **Desenhe no quadro** coluna por coluna, com a escolha, o porquê e o ADR de cada peça ([`docs/05-canvas-e-seguranca-por-decisao.md`](docs/05-canvas-e-seguranca-por-decisao.md)).
+4. **Ative as seções da Matriz** que cada escolha pede e construa fase por fase, com os controles P0 de cada uma.
+5. **Feche com o gate**: testes ofensivos internos, suíte de erros verde e revisão de segurança assinada em sessão separada ([`docs/10-testes-e-gate.md`](docs/10-testes-e-gate.md)).
 
 ## Documentação completa
 
@@ -152,8 +165,30 @@ Nada vai para produção sem a revisão de segurança assinada, feita em sessão
 | — | [Matriz de Segurança](docs/seguranca/matriz-de-seguranca.md) | controles A–R, cobertura OWASP e ANPD |
 | — | [Fontes](docs/fontes.md) | documentação oficial usada nas decisões |
 
+## O que tem aqui
+
+```txt
+README.md                              este arquivo
+LICENSE.md                             CC BY 4.0
+docs/
+  00-como-funciona.md ... 12-entregaveis.md   o framework, fase por fase
+  fontes.md                            documentação oficial usada nas decisões
+  seguranca/matriz-de-seguranca.md     a Matriz de Segurança (A a R, P0 a P3)
+  architecture/diagrams/
+    canvas-plataforma.excalidraw.json  quadro de arquitetura de plataforma (template editável)
+    canvas-plataforma.png              prévia do quadro para leitura no GitHub
+```
+
+## Família MP AI Platform
+
+| Porte | Para quem | Repositório |
+| --- | --- | --- |
+| P · Chatbot | Empresa pequena: dúvidas, coleta de dados, transferência | [framework-chatbot](https://github.com/mathpr9-code/framework-chatbot) |
+| M e G · Agentes de IA | Atendimento que consulta sistemas, executa processos e resolve sozinho | [MP-AI](https://github.com/mathpr9-code/MP-AI) |
+| Plataformas | Framework para construir plataformas, com a Matriz de Segurança | este |
+
 ---
 
 **Autor:** Matheus Pereira Ribeiro · [LinkedIn](https://www.linkedin.com/in/matheuspereiraribeiro) · [GitHub](https://github.com/mathpr9-code)
 
-A matriz organiza controles técnicos e não substitui orientação jurídica.
+Licença [CC BY 4.0](LICENSE.md): pode usar e adaptar, inclusive comercialmente, com crédito. A matriz organiza controles técnicos e não substitui orientação jurídica.

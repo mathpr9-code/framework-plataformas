@@ -16,7 +16,7 @@ fila Q1-Q5, pool e multi-tenant 3.4, deploy D1-D7, cofre V1-V7), o porquê, a hi
 o que a confirma, os controles da Matriz que ela ativa. Para cada seta, onde a autorização
 acontece. Marque as peças descartadas com o motivo.
 
-Entregue o .excalidraw em docs/architecture/diagrams/, a tabela em docs/architecture/canvas.md
+Entregue o .excalidraw.json em docs/architecture/diagrams/, a tabela em docs/architecture/canvas.md
 e a lista do que não conseguiu responder. Não preencha lacunas com suposição.
 ```
 

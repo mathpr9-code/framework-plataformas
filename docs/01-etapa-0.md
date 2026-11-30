@@ -4,15 +4,15 @@
 
 ## Arquivo do quadro (template)
 
-O template do quadro está em [`diagramas/canvas-plataforma.excalidraw`](../diagramas/canvas-plataforma.excalidraw), renderizado abaixo.
+O template do quadro está em [`architecture/diagrams/canvas-plataforma.excalidraw.json`](architecture/diagrams/canvas-plataforma.excalidraw.json). A imagem abaixo é só a prévia para leitura no GitHub; a fonte é sempre o arquivo `.excalidraw.json`.
 
-![Canvas de Arquitetura de Plataforma](../diagramas/canvas-plataforma.svg)
+![Canvas de Arquitetura de Plataforma](architecture/diagrams/canvas-plataforma.png)
 
 
 
-Copie o arquivo para `docs/architecture/diagrams/canvas-plataforma.excalidraw` em cada projeto. Se a plataforma tiver um agente de IA, copie também o quadro de agentes do [mp-ai-platform](https://github.com/mathpr9-code/mp-ai-platform).
+Copie o arquivo para `docs/architecture/diagrams/canvas-plataforma.excalidraw.json` em cada projeto, com esse nome. Se a plataforma tiver um agente de IA, copie também o quadro de agentes do [MP-AI](https://github.com/mathpr9-code/MP-AI) (`canvas-agente.excalidraw.json`).
 
-Como abrir: no VS Code, com a extensão Excalidraw (`pomdtr.excalidraw-editor`), o arquivo `.excalidraw` abre direto como quadro editável e continua sendo JSON versionado no Git. Fora do VS Code, abre em [excalidraw.com](http://excalidraw.com) pelo menu Abrir.
+Como abrir: no VS Code, com a extensão Excalidraw (`pomdtr.excalidraw-editor`), o arquivo `.excalidraw.json` abre direto como quadro editável e continua sendo JSON versionado no Git. Diagrama é sempre `.excalidraw.json`; SVG ou PNG só como prévia, nunca como fonte. Fora do VS Code, abre em [excalidraw.com](http://excalidraw.com) pelo menu Abrir.
 
 ## Legenda do quadro
 
