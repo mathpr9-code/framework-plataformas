@@ -169,7 +169,7 @@ Nada vai para produção sem a revisão de segurança assinada, feita em sessão
 
 ```txt
 README.md                              este arquivo
-LICENSE.md                             CC BY 4.0
+LICENSE                                CC BY 4.0 (texto oficial)
 docs/
   00-como-funciona.md ... 12-entregaveis.md   o framework, fase por fase
   fontes.md                            documentação oficial usada nas decisões
@@ -191,4 +191,4 @@ docs/
 
 **Autor:** Matheus Pereira Ribeiro · [LinkedIn](https://www.linkedin.com/in/matheuspereiraribeiro) · [GitHub](https://github.com/mathpr9-code)
 
-Licença [CC BY 4.0](LICENSE.md): pode usar e adaptar, inclusive comercialmente, com crédito. A matriz organiza controles técnicos e não substitui orientação jurídica.
+Licença [CC BY 4.0](LICENSE): pode copiar, adaptar e usar, inclusive comercialmente, desde que dê o crédito a Matheus Pereira Ribeiro, indique o link deste repositório e diga se fez alterações. A matriz organiza controles técnicos e não substitui orientação jurídica.
