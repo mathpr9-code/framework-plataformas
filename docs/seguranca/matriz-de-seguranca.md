@@ -483,4 +483,6 @@ Ao final, registrar:
 - Resolução CD/ANPD nº 15/2024 — Regulamento de Comunicação de Incidente de Segurança (consultada por resumos; ver nota na seção P)
 - Lei nº 13.709/2018 (LGPD)
 
+Revisão de 30/11/2026: na seção K, identidade de IA e acesso a humano, escopo do agente no WhatsApp, modelo reserva e tetos, retenção de conversa; contexto oculto alinhado ao LLM08:2026.
+
 Revisão de 12/11/2026: acrescentadas as seções M, N, O, P e Q, o mapa de cobertura e linhas novas em A, E, F, I, J e K. Os controles das seções M, N, O e Q são critério de desenho derivado das referências acima, não transcrição de uma norma.
