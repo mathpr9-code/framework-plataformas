@@ -186,6 +186,7 @@ Nada vai para produção sem a revisão de segurança assinada, feita em sessão
 
 ```txt
 README.md                              este arquivo
+CLAUDE.md                              regras para agentes de código: commits no nome do autor
 LICENSE                                CC BY 4.0 (texto oficial)
 docs/
   00-como-funciona.md ... 12-entregaveis.md   o framework, fase por fase
