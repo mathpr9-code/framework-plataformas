@@ -13,36 +13,41 @@ O framework tem duas partes que funcionam juntas:
 
 Para plataformas com agente de IA, o desenho do agente segue o [MP-AI](https://github.com/mathpr9-code/MP-AI), e a segurança da plataforma inteira segue a matriz daqui.
 
+**Autor:** Matheus Pereira Ribeiro · revisão de 30/11/2026 · licença [CC BY 4.0](LICENSE)
+
 ---
 
 ## Sumário
 
-1. [Como funciona](#como-funciona)
-2. [Princípios](#princípios)
-3. [Fases](#fases)
-4. [Etapa 0 e o canvas](#etapa-0-e-o-canvas)
-5. [Decisões de arquitetura](#decisões-de-arquitetura)
-6. [Matriz de Segurança](#matriz-de-segurança)
-7. [Testes ofensivos internos](#testes-ofensivos-internos)
-8. [Gate final](#gate-final)
-9. [Como usar este repositório](#como-usar-este-repositório)
-10. [Documentação completa](#documentação-completa)
-11. [O que tem aqui](#o-que-tem-aqui)
-12. [Família MP AI Platform](#família-mp-ai-platform)
+1. [Como funciona](#1-como-funciona)
+2. [Princípios](#2-princípios)
+3. [Etapa 0 e o canvas](#3-etapa-0-e-o-canvas)
+4. [Fases](#4-fases)
+5. [Decisões de arquitetura](#5-decisões-de-arquitetura)
+6. [Matriz de Segurança](#6-matriz-de-segurança)
+7. [Testes ofensivos internos](#7-testes-ofensivos-internos)
+8. [Gate final](#8-gate-final)
+9. [Como usar este repositório](#9-como-usar-este-repositório)
+10. [Documentação completa](#10-documentação-completa)
+11. [O que tem aqui](#11-o-que-tem-aqui)
+12. [Família MP AI Platform](#12-família-mp-ai-platform)
 
 ---
 
-## Como funciona
+## 1. Como funciona
 
-1. **Descobrir** o que a plataforma faz, para quem, com quais dados e o que não pode dar errado.
-2. **Desenhar** antes de construir: estilo de arquitetura, comunicação, filas, dados, linguagem e onde roda, cada escolha com por quê, para quê e o que a direciona.
-3. **Construir por fases**, com segurança em cada uma.
-4. **Provar** com testes e com a Matriz de Segurança. Todo erro encontrado vira teste.
-5. **Operar** com observabilidade, backup testado e plano de incidente.
+O framework leva do problema do cliente a uma plataforma publicada, numa linha só:
+
+1. **Preparar e desenhar** (Etapa 0): pasta, quadro, escopo, skills, questionamentos, estrutura e segredos, e o desenho no canvas.
+2. **Descobrir** o que a plataforma faz, para quem, com quais dados e o que não pode dar errado (Fase 0).
+3. **Decidir a arquitetura** antes de construir: estilo, comunicação, filas, dados, linguagem e onde roda, cada escolha com por quê, para quê e o que a direciona (Fase 1).
+4. **Construir por fases**, com a segurança de cada fase feita nela, não no fim (Fases 2 a 8).
+5. **Provar** com testes, testes ofensivos internos e a Matriz de Segurança; todo erro encontrado vira teste (Fase 9 e gate final).
+6. **Operar** com observabilidade, backup testado e plano de incidente (Fase 10).
 
 Nenhuma peça de arquitetura é regra. Monolito, monolito modular, microsserviços, fila ou chamada direta são escolhas por plataforma, registradas em ADR.
 
-## Princípios
+## 2. Princípios
 
 | Princípio | Na prática |
 | --- | --- |
@@ -58,7 +63,15 @@ Nenhuma peça de arquitetura é regra. Monolito, monolito modular, microsserviç
 | Falhar fechado | Em erro, timeout ou estado inesperado, o sistema nega e registra |
 | Todo erro vira teste | Falha encontrada entra na suíte e roda antes de toda publicação |
 
-## Fases
+## 3. Etapa 0 e o canvas
+
+O projeto nasce como uma pasta no VS Code com o quadro dentro, nunca de um quadro em branco. Depois vêm o escopo, as skills, os questionamentos, a estrutura do repositório e os segredos. Por último, o desenho no **Canvas de Arquitetura de Plataforma**: sete colunas fixas (Usuários, Frontend, Borda, Backend, Assíncrono, Dados, Integrações) com o que cada uma decide, o que direciona a escolha e, embaixo de cada coluna, as seções da Matriz de Segurança que ela ativa e o controle que não pode faltar. Nas faixas de baixo: onde roda, cofre, legenda da matriz, testes ofensivos e gate.
+
+![Canvas de Arquitetura de Plataforma](docs/architecture/diagrams/canvas-plataforma.png)
+
+O arquivo editável está em [`docs/architecture/diagrams/canvas-plataforma.excalidraw.json`](docs/architecture/diagrams/canvas-plataforma.excalidraw.json) (abre no VS Code com a extensão Excalidraw ou em excalidraw.com); a imagem acima é só a prévia. Cada seta do quadro tem um ponto de autorização, e cada peça escolhida diz quais seções da matriz ela ativa. Ver [`docs/01-etapa-0.md`](docs/01-etapa-0.md) e [`docs/05-canvas-e-seguranca-por-decisao.md`](docs/05-canvas-e-seguranca-por-decisao.md).
+
+## 4. Fases
 
 ```mermaid
 flowchart LR
@@ -79,15 +92,19 @@ flowchart LR
 
 Cada fase tem a sua parte da Matriz de Segurança. A segurança não espera a Fase 9: a Fase 9 só prova o que as anteriores construíram.
 
-## Etapa 0 e o canvas
+| Momento | O que decide ou constrói | Documento |
+| --- | --- | --- |
+| Etapa 0 | Pasta e quadro, escopo, skills, questionamentos, estrutura do repositório, segredos e desenho no canvas | [01](docs/01-etapa-0.md) |
+| Fase 0 · Descoberta | Escopo, dados, risco e o que não pode dar errado | [02](docs/02-descoberta.md) |
+| Fase 1 · Arquitetura | Estilo, comunicação, filas, multi-tenant, cache, stack, onde roda e fronteiras de confiança | [03](docs/03-arquitetura.md), [04](docs/04-stack-e-onde-roda.md), [05](docs/05-canvas-e-seguranca-por-decisao.md) |
+| Fases 2 e 3 · Dados e banco | Privacidade, classificação de dados, roles e RLS | [06](docs/06-dados-banco-e-rls.md) |
+| Fases 4 e 5 · Acesso e APIs | Autenticação, sessão, autorização e contratos de API | [07](docs/07-autenticacao-e-apis.md) |
+| Fase 6 · Segredos | Cofre, API keys, `.env` cifrado e criptografia | [08](docs/08-segredos-e-criptografia.md) |
+| Fases 7 e 8 · Frontend e infraestrutura | Headers, dependências, cadeia de suprimentos, agentes de desenvolvimento | [09](docs/09-frontend-e-infraestrutura.md) |
+| Fase 9 e gate final | Suíte de erros, testes ofensivos internos, revisão de segurança assinada | [10](docs/10-testes-e-gate.md) |
+| Fase 10 · Produção | Operação, incidentes e regras para agentes de IA | [11](docs/11-producao-e-ia.md) |
 
-O projeto nasce como uma pasta no VS Code com o quadro dentro, nunca de um quadro em branco. Depois vêm o escopo, as skills, os questionamentos, a estrutura do repositório e os segredos. Por último, o desenho no **Canvas de Arquitetura de Plataforma**: sete colunas fixas (Usuários, Frontend, Borda, Backend, Assíncrono, Dados, Integrações) com o que cada uma decide, o que direciona a escolha e, embaixo de cada coluna, as seções da Matriz de Segurança que ela ativa e o controle que não pode faltar. Nas faixas de baixo: onde roda, cofre, legenda da matriz, testes ofensivos e gate.
-
-![Canvas de Arquitetura de Plataforma](docs/architecture/diagrams/canvas-plataforma.png)
-
-O arquivo editável está em [`docs/architecture/diagrams/canvas-plataforma.excalidraw.json`](docs/architecture/diagrams/canvas-plataforma.excalidraw.json) (abre no VS Code com a extensão Excalidraw ou em excalidraw.com); a imagem acima é só a prévia. Cada seta do quadro tem um ponto de autorização, e cada peça escolhida diz quais seções da matriz ela ativa. Ver [`docs/01-etapa-0.md`](docs/01-etapa-0.md) e [`docs/05-canvas-e-seguranca-por-decisao.md`](docs/05-canvas-e-seguranca-por-decisao.md).
-
-## Decisões de arquitetura
+## 5. Decisões de arquitetura
 
 Cada decisão tem um catálogo de opções, o que direciona a escolha e o risco de segurança que cada opção traz.
 
@@ -102,7 +119,7 @@ Cada decisão tem um catálogo de opções, o que direciona a escolha e o risco 
 | Onde roda | D1 frontend gerenciado a D7 Kubernetes | [3.9](docs/04-stack-e-onde-roda.md) |
 | Cofre de segredos | V1 variáveis do provedor a V7 cofre de pessoas | [8.1](docs/08-segredos-e-criptografia.md) |
 
-## Matriz de Segurança
+## 6. Matriz de Segurança
 
 A [matriz](docs/seguranca/matriz-de-seguranca.md) é o que transforma "está seguro" em evidência. Cada controle tem como verificar, prioridade, status, responsável e data.
 
@@ -121,7 +138,7 @@ A [matriz](docs/seguranca/matriz-de-seguranca.md) é o que transforma "está seg
 
 **Cobertura mapeada:** OWASP Top 10:2025, OWASP API Security Top 10:2023, OWASP Top 10 para LLM (2026, com contexto oculto, consumo sem limite, identidade de IA e acesso a humano em canal conversacional), OWASP Top 10 para aplicações agênticas (2026), OWASP MCP Top 10 e Resolução CD/ANPD nº 15/2024 (comunicação de incidente). A matriz diz onde cada item de cada lista é tratado, para que nada fique sem controle.
 
-## Testes ofensivos internos
+## 7. Testes ofensivos internos
 
 Antes que alguém de fora teste a plataforma, ela é atacada por dentro, com as ferramentas que um atacante usaria, sempre no que é seu ou com autorização escrita, em staging e com dado fictício.
 
@@ -133,11 +150,11 @@ Antes que alguém de fora teste a plataforma, ela é atacada por dentro, com as 
 
 Todo achado vira caso na suíte de erros antes da correção. Ver [`docs/10-testes-e-gate.md`](docs/10-testes-e-gate.md), seção 11.2, e a seção R da matriz.
 
-## Gate final
+## 8. Gate final
 
 Nada vai para produção sem a revisão de segurança assinada, feita em sessão separada da construção, sem o agente de código que escreveu o projeto. A revisão traz nome, data, versão e cada controle P0 conferido com evidência. Ver [`docs/10-testes-e-gate.md`](docs/10-testes-e-gate.md).
 
-## Como usar este repositório
+## 9. Como usar este repositório
 
 1. **Leia este README e depois [`docs/00-como-funciona.md`](docs/00-como-funciona.md)** para entender as fases e os princípios.
 2. **Comece um projeto pela Etapa 0** ([`docs/01-etapa-0.md`](docs/01-etapa-0.md)): crie a pasta do projeto no VS Code e copie o quadro [`canvas-plataforma.excalidraw.json`](docs/architecture/diagrams/canvas-plataforma.excalidraw.json) para `docs/architecture/diagrams/` dele, com o mesmo nome. Se houver agente de IA, copie também o `canvas-agente.excalidraw.json` do [MP-AI](https://github.com/mathpr9-code/MP-AI).
@@ -145,7 +162,7 @@ Nada vai para produção sem a revisão de segurança assinada, feita em sessão
 4. **Ative as seções da Matriz** que cada escolha pede e construa fase por fase, com os controles P0 de cada uma.
 5. **Feche com o gate**: testes ofensivos internos, suíte de erros verde e revisão de segurança assinada em sessão separada ([`docs/10-testes-e-gate.md`](docs/10-testes-e-gate.md)).
 
-## Documentação completa
+## 10. Documentação completa
 
 | # | Documento | O que cobre |
 | --- | --- | --- |
@@ -165,7 +182,7 @@ Nada vai para produção sem a revisão de segurança assinada, feita em sessão
 | — | [Matriz de Segurança](docs/seguranca/matriz-de-seguranca.md) | controles A–R, cobertura OWASP e ANPD |
 | — | [Fontes](docs/fontes.md) | documentação oficial usada nas decisões |
 
-## O que tem aqui
+## 11. O que tem aqui
 
 ```txt
 README.md                              este arquivo
@@ -179,7 +196,7 @@ docs/
     canvas-plataforma.png              prévia do quadro para leitura no GitHub
 ```
 
-## Família MP AI Platform
+## 12. Família MP AI Platform
 
 | Porte | Para quem | Repositório |
 | --- | --- | --- |
