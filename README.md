@@ -2,18 +2,18 @@
 
 **Como planejo, construo, protejo, testo e opero plataformas web.** Do problema do cliente até a plataforma publicada, com a segurança dentro de cada fase, e não numa auditoria antes do deploy.
 
-> **In English.** A framework for planning, building, securing, testing and operating web platforms. It starts with a mandatory setup and discovery stage (Etapa 0) and an Excalidraw architecture board with seven fixed columns (users, frontend, edge, backend, async, data, integrations), then runs eleven phases from discovery to production, each with its share of security work. Every architecture choice comes from a catalog of options with its reason and an ADR. The Security Matrix (sections A to R, priorities P0 to P3) turns "it is secure" into evidence and maps to OWASP Top 10:2025, OWASP API Top 10, OWASP LLM Top 10 2026, the OWASP agentic and MCP lists, and Brazil's LGPD. Nothing ships without a signed security review done in a session separate from the build.
+> **In English.** A framework for planning, building, securing, testing and operating web platforms. It starts with a mandatory setup and discovery stage (Etapa 0) and an Excalidraw architecture board with seven fixed columns (users, frontend, edge, backend, async, data, integrations), then runs eleven phases from discovery to production, each with its share of security work. Every architecture choice comes from a catalog of options with its reason and an ADR. The Security Matrix (sections A to T, priorities P0 to P3) turns "it is secure" into evidence and covers business-logic integrity and a cryptographic inventory with a post-quantum migration plan, and maps to OWASP Top 10:2025, OWASP API Top 10, OWASP LLM Top 10 2026, the OWASP agentic and MCP lists, and Brazil's LGPD. Nothing ships without a signed security review done in a session separate from the build.
 
 > **A arquitetura mais simples que atende vence. Toda escolha tem por quê, para quê e ADR. Todo controle de segurança precisa de evidência.**
 
 O framework tem duas partes que funcionam juntas:
 
 - **O framework de construção** ([`docs/`](docs/)): Etapa 0, as fases de 0 a 10, o catálogo de decisões de arquitetura e o canvas.
-- **A Matriz de Segurança** ([`docs/seguranca/matriz-de-seguranca.md`](docs/seguranca/matriz-de-seguranca.md)): os controles, de A a R, que cada decisão de arquitetura ativa, com prioridade de P0 a P3 e mapeamento para OWASP e LGPD. É também o checklist de segurança dos agentes de IA do [MP-AI](https://github.com/mathpr9-code/MP-AI).
+- **A Matriz de Segurança** ([`docs/seguranca/matriz-de-seguranca.md`](docs/seguranca/matriz-de-seguranca.md)): os controles, de A a T, que cada decisão de arquitetura ativa, com prioridade de P0 a P3 e mapeamento para OWASP e LGPD. É também o checklist de segurança dos agentes de IA do [MP-AI](https://github.com/mathpr9-code/MP-AI).
 
 Para plataformas com agente de IA, o desenho do agente segue o [MP-AI](https://github.com/mathpr9-code/MP-AI), e a segurança da plataforma inteira segue a matriz daqui.
 
-**Autor:** Matheus Pereira Ribeiro · revisão de 30/11/2026 · licença [CC BY 4.0](LICENSE)
+**Autor:** Matheus Pereira Ribeiro · revisão de 03/12/2026 · licença [CC BY 4.0](LICENSE)
 
 ---
 
@@ -133,8 +133,12 @@ A [matriz](docs/seguranca/matriz-de-seguranca.md) é o que transforma "está seg
 | P LGPD e direitos do titular | Com dado pessoal |
 | Q acesso administrativo e suporte | Com painel admin ou acesso de suporte |
 | R testes ofensivos internos | Antes do primeiro deploy público e a cada mudança de autenticação, API, domínio ou storage |
+| S integridade de regras e fluxos de negócio | Com fluxo que muda estado: pedido, pagamento, reserva, estoque, aprovação, permissão |
+| T plano de evolução da revisão | Na primeira revisão de uma plataforma ou numa reavaliação com pendências |
 
 **Prioridades:** P0 bloqueia a publicação; P1 é corrigido antes do release ou mitigado por escrito; P2 e P3 entram no plano de melhoria.
+
+**O que vai além do básico:** além de SQL Injection, XSS, IDOR/BOLA e RLS, a matriz cobre CSRF e sessão, Server Actions tratadas como endpoints públicos, integridade da lógica de negócio (máquina de estados, valores calculados no servidor, replay, concorrência), e inventário criptográfico com plano de migração pós-quântica por trecho (ML-KEM, ML-DSA, SLH-DSA).
 
 **Cobertura mapeada:** OWASP Top 10:2025, OWASP API Security Top 10:2023, OWASP Top 10 para LLM (2026, com contexto oculto, consumo sem limite, identidade de IA e acesso a humano em canal conversacional), OWASP Top 10 para aplicações agênticas (2026), OWASP MCP Top 10 e Resolução CD/ANPD nº 15/2024 (comunicação de incidente). A matriz diz onde cada item de cada lista é tratado, para que nada fique sem controle.
 
@@ -179,7 +183,7 @@ Nada vai para produção sem a revisão de segurança assinada, feita em sessão
 | 10 | [Testes e gate](docs/10-testes-e-gate.md) | Fase 9, suíte de erros, testes ofensivos internos, gate final |
 | 11 | [Produção e IA](docs/11-producao-e-ia.md) | Fase 10 e regras para agentes de IA |
 | 12 | [Entregáveis](docs/12-entregaveis.md) | o que cada plataforma guarda |
-| — | [Matriz de Segurança](docs/seguranca/matriz-de-seguranca.md) | controles A–R, cobertura OWASP e ANPD |
+| — | [Matriz de Segurança](docs/seguranca/matriz-de-seguranca.md) | controles A–T, cobertura OWASP e ANPD |
 | — | [Fontes](docs/fontes.md) | documentação oficial usada nas decisões |
 
 ## 11. O que tem aqui
@@ -191,7 +195,7 @@ LICENSE                                CC BY 4.0 (texto oficial)
 docs/
   00-como-funciona.md ... 12-entregaveis.md   o framework, fase por fase
   fontes.md                            documentação oficial usada nas decisões
-  seguranca/matriz-de-seguranca.md     a Matriz de Segurança (A a R, P0 a P3)
+  seguranca/matriz-de-seguranca.md     a Matriz de Segurança (A a T, P0 a P3)
   architecture/diagrams/
     canvas-plataforma.excalidraw.json  quadro de arquitetura de plataforma (template editável)
     canvas-plataforma.png              prévia do quadro para leitura no GitHub
