@@ -9,7 +9,7 @@
 O framework tem duas partes que funcionam juntas:
 
 - **O framework de construção** ([`docs/`](docs/)): Etapa 0, as fases de 0 a 10, o catálogo de decisões de arquitetura e o canvas.
-- **A Matriz de Segurança** ([`docs/seguranca/matriz-de-seguranca.md`](docs/seguranca/matriz-de-seguranca.md)): os controles, de A a T, que cada decisão de arquitetura ativa, com prioridade de P0 a P3 e mapeamento para OWASP e LGPD. É também o checklist de segurança dos agentes de IA do [MP-AI](https://github.com/mathpr9-code/MP-AI).
+- **A Matriz de Segurança** (repositório próprio: [matriz-seguranca](https://github.com/mathpr9-code/matriz-seguranca)): os controles, de A a T, que cada decisão de arquitetura ativa, com prioridade de P0 a P3 e mapeamento para OWASP e LGPD. É também o checklist de segurança dos agentes de IA do [MP-AI](https://github.com/mathpr9-code/MP-AI).
 
 Para plataformas com agente de IA, o desenho do agente segue o [MP-AI](https://github.com/mathpr9-code/MP-AI), e a segurança da plataforma inteira segue a matriz daqui.
 
@@ -121,7 +121,7 @@ Cada decisão tem um catálogo de opções, o que direciona a escolha e o risco 
 
 ## 6. Matriz de Segurança
 
-A [matriz](docs/seguranca/matriz-de-seguranca.md) é o que transforma "está seguro" em evidência. Cada controle tem como verificar, prioridade, status, responsável e data.
+A [matriz](https://github.com/mathpr9-code/matriz-seguranca), que agora tem repositório próprio, é o que transforma "está seguro" em evidência. Cada controle tem como verificar, prioridade, status, responsável e data.
 
 | Seções | Quando se aplicam |
 | --- | --- |
@@ -183,7 +183,7 @@ Nada vai para produção sem a revisão de segurança assinada, feita em sessão
 | 10 | [Testes e gate](docs/10-testes-e-gate.md) | Fase 9, suíte de erros, testes ofensivos internos, gate final |
 | 11 | [Produção e IA](docs/11-producao-e-ia.md) | Fase 10 e regras para agentes de IA |
 | 12 | [Entregáveis](docs/12-entregaveis.md) | o que cada plataforma guarda |
-| — | [Matriz de Segurança](docs/seguranca/matriz-de-seguranca.md) | controles A–T, cobertura OWASP e ANPD |
+| — | [Matriz de Segurança](https://github.com/mathpr9-code/matriz-seguranca) | controles A–T, cobertura OWASP e ANPD |
 | — | [Fontes](docs/fontes.md) | documentação oficial usada nas decisões |
 
 ## 11. O que tem aqui
@@ -195,7 +195,7 @@ LICENSE                                CC BY 4.0 (texto oficial)
 docs/
   00-como-funciona.md ... 12-entregaveis.md   o framework, fase por fase
   fontes.md                            documentação oficial usada nas decisões
-  seguranca/matriz-de-seguranca.md     a Matriz de Segurança (A a T, P0 a P3)
+  seguranca/matriz-de-seguranca.md     aponta para o repositório matriz-seguranca
   architecture/diagrams/
     canvas-plataforma.excalidraw.json  quadro de arquitetura de plataforma (template editável)
     canvas-plataforma.png              prévia do quadro para leitura no GitHub
@@ -207,7 +207,8 @@ docs/
 | --- | --- | --- |
 | P · Chatbot | Empresa pequena: dúvidas, coleta de dados, transferência | [framework-chatbot](https://github.com/mathpr9-code/framework-chatbot) |
 | M e G · Agentes de IA | Atendimento que consulta sistemas, executa processos e resolve sozinho | [MP-AI](https://github.com/mathpr9-code/MP-AI) |
-| Plataformas | Framework para construir plataformas, com a Matriz de Segurança | este |
+| Plataformas | Framework para construir plataformas | este |
+| Segurança | Toda plataforma e agente: controles de P0 a P3, cada um com evidência | [matriz-seguranca](https://github.com/mathpr9-code/matriz-seguranca) |
 
 ---
 
