@@ -1,0 +1,21 @@
+# Histórico
+
+Mudanças concluídas no framework, com data e commit. Tirado do `git log` em 09/12/2026; daqui em diante, cada
+mudança entra aqui no mesmo commit.
+
+| Data | Commit | O que mudou |
+|---|---|---|
+| 23/11/2026 | `eb3e063` | Framework de Plataformas com a Matriz de Segurança |
+| 23/11/2026 | `bfa51a6` | Testes ofensivos internos e canvas novo |
+| 23/11/2026 | `a334622` | Canvas: segurança por coluna com seções da Matriz e controle principal; legenda |
+| 30/11/2026 | `688bbc0` | README para quem chega de fora, licença CC BY 4.0, quadro em .excalidraw.json, Matriz K ampliada |
+| 30/11/2026 | `9482b8b` | Licença CC BY 4.0 com o texto oficial em LICENSE, para todo o repositório |
+| 30/11/2026 | `efc0f53` | README reescrito em linha de raciocínio |
+| 30/11/2026 | `d9ac875` | Matriz: nota da revisão de 30/11 (seção K) |
+| 30/11/2026 | `9bb173e` | Etapa 0: regra de identidade dos commits e CLAUDE.md deste repositório |
+| 30/11/2026 | `9fdeb18` | Regra de commits: co-autoria do agente se mantém |
+| 03/12/2026 | `5d162db` | Regra de commits: só o nome do autor, sem co-autoria |
+| 03/12/2026 | `cb5db90` | Matriz de Segurança: lógica de negócio, inventário criptográfico e PQC |
+| 03/12/2026 | `e753240` | Matriz de Segurança passa a ter repositório próprio |
+| 09/12/2026 | `be148c2` | Regra de commits: autor e co-autor no nome do Matheus |
+| 09/12/2026 | (este commit) | Três camadas, documento único, PLATAFORMA.md, seção 16 de segurança, modelo de projeto em `referencia/`, canvas atualizado (plano `2026-12-09-plataformas-em-tres-camadas.md`) |

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# T3 — instalar com: cp scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Recusa o commit com teste vermelho, instruções fora das três camadas ou trava que deixou de bloquear. --no-verify é bloqueado pelo T2.
+set -e
+# Ajuste a primeira linha ao comando de testes do projeto (por exemplo npm test).
+python -m pytest -q || { echo "T3: testes vermelhos; commit recusado" >&2; exit 1; }
+python scripts/conferir_instrucoes.py >/dev/null || { echo "T3: instruções fora das três camadas (rode scripts/conferir_instrucoes.py)" >&2; exit 1; }
+bash .claude/hooks/prova.sh >/dev/null || { echo "T3: uma trava deixou de bloquear; commit recusado" >&2; exit 1; }
