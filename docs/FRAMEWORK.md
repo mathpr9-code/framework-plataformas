@@ -10,6 +10,7 @@
 4. As instruções do agente de código ficam em três camadas desde o primeiro arquivo do projeto: `AGENTS.md`, importado pelo `CLAUDE.md`; regras por parte do código em `.claude/rules/`; registro em `docs/` (seção "Organização das instruções — passo 0.5"). O modelo pronto está em `referencia/`.
 5. Toda mudança neste documento termina com a releitura dele inteiro: contagens, nomes, canvas, regras por fase, seções da Matriz, README e o modelo em `referencia/`. O que ficou incoerente é corrigido no mesmo commit.
 6. Regra nova ou mudada entra, no mesmo commit, no bloco "Regras do framework — uma por fase" e em `referencia/AGENTS.md`.
+7. Plataforma que já estava pronta, com o `CLAUDE.md` grande, passa pelo material de regenerar plataformas, que fica à parte, fora deste repositório.
 
 # Como funciona
 
@@ -111,6 +112,8 @@ Alinhamento com o setup do Matt: no `/setup-matt-pocock-skills`, responda com o 
 
 A skill Impeccable escreve o `PRODUCT.md` (quem usa, marca, tom, princípios) e, quando a interface começa, o `DESIGN.md`. O `PLATAFORMA.md` é outro documento: diz o que a plataforma é por dentro (seção "Organização das instruções — passo 0.5").
 
+> ✍️ Todo commit do projeto sai no nome do responsável, como autor e na linha de co-autoria (Co-Authored-By); nenhum outro nome, nenhuma co-autoria de ferramenta. A regra entra no `AGENTS.md`, que o `CLAUDE.md` importa, no passo 0.5, antes do primeiro commit, junto da regra de segredos. O bloco, o porquê e a conferência estão na seção 8.1, "Identidade dos commits".
+
 As fases seguintes (Fase 0 a Fase 10) detalham cada passo. A Etapa 0 corresponde às Fases 0 e 1 deste documento.
 
 # Organização das instruções — passo 0.5
@@ -184,7 +187,7 @@ plataforma/
         └── revisoes/
 ```
 
-O runbook de operação fica em `docs/runbook.md` (Fase 10).
+O runbook de operação fica em `docs/runbook.md` (Fase 10). O modelo pronto de todos esses arquivos está em `referencia/`.
 
 ## PRODUCT.md, DESIGN.md, PLATAFORMA.md e CONTEXT.md
 
@@ -933,7 +936,7 @@ Todo commit deste repositório sai com a identidade do Matheus:
 - mensagem de commit em português, dizendo o que mudou e por quê.
 ```
 
-Conferência: `git log -5 --format='%an <%ae> | %s'` mostra o responsável como autor de todos os commits, e `git log -5 --format='%(trailers:key=Co-Authored-By)'` mostra só o responsável na linha `Co-Authored-By`.
+Conferência: `git log -5 --format='%an <%ae> | %s'` mostra o responsável como autor de todos os commits, e `git log -5 --format='%(trailers:key=Co-Authored-By)'` mostra só o responsável na linha `Co-Authored-By`. Se um commit já saiu com outro autor e ainda não foi enviado ao GitHub, corrigir com `git commit --amend --reset-author --no-edit` (só o último commit).
 
 ## Escolha padrão — proposta
 

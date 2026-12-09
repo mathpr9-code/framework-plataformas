@@ -71,7 +71,7 @@ plataforma/
         └── revisoes/
 ```
 
-O runbook de operação fica em `docs/runbook.md` (Fase 10).
+O runbook de operação fica em `docs/runbook.md` (Fase 10). O modelo pronto de todos esses arquivos está em `referencia/`.
 
 ## PRODUCT.md, DESIGN.md, PLATAFORMA.md e CONTEXT.md
 

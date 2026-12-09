@@ -182,7 +182,7 @@ Todo commit deste repositório sai com a identidade do Matheus:
 - mensagem de commit em português, dizendo o que mudou e por quê.
 ```
 
-Conferência: `git log -5 --format='%an <%ae> | %s'` mostra o responsável como autor de todos os commits, e `git log -5 --format='%(trailers:key=Co-Authored-By)'` mostra só o responsável na linha `Co-Authored-By`.
+Conferência: `git log -5 --format='%an <%ae> | %s'` mostra o responsável como autor de todos os commits, e `git log -5 --format='%(trailers:key=Co-Authored-By)'` mostra só o responsável na linha `Co-Authored-By`. Se um commit já saiu com outro autor e ainda não foi enviado ao GitHub, corrigir com `git commit --amend --reset-author --no-edit` (só o último commit).
 
 ## Escolha padrão — proposta
 

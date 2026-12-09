@@ -74,4 +74,6 @@ Alinhamento com o setup do Matt: no `/setup-matt-pocock-skills`, responda com o 
 
 A skill Impeccable escreve o `PRODUCT.md` (quem usa, marca, tom, princípios) e, quando a interface começa, o `DESIGN.md`. O `PLATAFORMA.md` é outro documento: diz o que a plataforma é por dentro (seção "Organização das instruções — passo 0.5").
 
+> ✍️ Todo commit do projeto sai no nome do responsável, como autor e na linha de co-autoria (Co-Authored-By); nenhum outro nome, nenhuma co-autoria de ferramenta. A regra entra no `AGENTS.md`, que o `CLAUDE.md` importa, no passo 0.5, antes do primeiro commit, junto da regra de segredos. O bloco, o porquê e a conferência estão na seção 8.1, "Identidade dos commits".
+
 As fases seguintes (Fase 0 a Fase 10) detalham cada passo. A Etapa 0 corresponde às Fases 0 e 1 deste documento.

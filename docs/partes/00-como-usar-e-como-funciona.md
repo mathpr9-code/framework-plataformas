@@ -12,6 +12,7 @@
 4. As instruções do agente de código ficam em três camadas desde o primeiro arquivo do projeto: `AGENTS.md`, importado pelo `CLAUDE.md`; regras por parte do código em `.claude/rules/`; registro em `docs/` (seção "Organização das instruções — passo 0.5"). O modelo pronto está em `referencia/`.
 5. Toda mudança neste documento termina com a releitura dele inteiro: contagens, nomes, canvas, regras por fase, seções da Matriz, README e o modelo em `referencia/`. O que ficou incoerente é corrigido no mesmo commit.
 6. Regra nova ou mudada entra, no mesmo commit, no bloco "Regras do framework — uma por fase" e em `referencia/AGENTS.md`.
+7. Plataforma que já estava pronta, com o `CLAUDE.md` grande, passa pelo material de regenerar plataformas, que fica à parte, fora deste repositório.
 
 # Como funciona
 
