@@ -18,4 +18,4 @@ mudança entra aqui no mesmo commit.
 | 03/12/2026 | `cb5db90` | Matriz de Segurança: lógica de negócio, inventário criptográfico e PQC |
 | 03/12/2026 | `e753240` | Matriz de Segurança passa a ter repositório próprio |
 | 09/12/2026 | `be148c2` | Regra de commits: autor e co-autor no nome do Matheus |
-| 09/12/2026 | (este commit) | Três camadas, documento único, PLATAFORMA.md, seção 16 de segurança, modelo de projeto em `referencia/`, canvas atualizado (plano `2026-12-09-plataformas-em-tres-camadas.md`) |
+| 09/12/2026 | `94b7725` | Três camadas, documento único, PLATAFORMA.md, seção 16 de segurança, modelo de projeto em `referencia/`, canvas atualizado (plano `2026-12-09-plataformas-em-tres-camadas.md`) |
