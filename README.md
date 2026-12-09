@@ -11,7 +11,7 @@ O framework tem duas partes que funcionam juntas:
 - **O framework de construção** ([`docs/FRAMEWORK.md`](docs/FRAMEWORK.md), também em [partes](docs/partes/)): Etapa 0, as fases de 0 a 10, o catálogo de decisões de arquitetura, o canvas e a organização das instruções do agente de código em três camadas.
 - **A Matriz de Segurança** (repositório próprio: [matriz-seguranca](https://github.com/mathpr9-code/matriz-seguranca)): os controles, de A a T, que cada decisão de arquitetura ativa, com prioridade de P0 a P3 e mapeamento para OWASP e LGPD. É também o checklist de segurança dos agentes de IA do [MP-AI](https://github.com/mathpr9-code/MP-AI).
 
-Para plataformas com agente de IA, o desenho do agente segue o [MP-AI](https://github.com/mathpr9-code/MP-AI), e a segurança da plataforma inteira segue a matriz daqui.
+Para plataformas com agente de IA, o desenho do agente segue o [MP-AI](https://github.com/mathpr9-code/MP-AI); se o atendimento for um chatbot simples (porte P), segue o [framework-chatbot](https://github.com/mathpr9-code/framework-chatbot). A segurança da plataforma inteira segue a [Matriz](https://github.com/mathpr9-code/matriz-seguranca).
 
 **Autor:** Matheus Pereira Ribeiro · revisão de 09/12/2026 · licença [CC BY 4.0](LICENSE)
 
@@ -217,9 +217,8 @@ scripts/
 
 ## 12. Família MP AI Platform
 
-| Porte | Para quem | Repositório |
+| Frente | Para quem | Repositório |
 | --- | --- | --- |
-| P · Chatbot | Empresa pequena: dúvidas, coleta de dados, transferência | [framework-chatbot](https://github.com/mathpr9-code/framework-chatbot) |
 | M e G · Agentes de IA | Atendimento que consulta sistemas, executa processos e resolve sozinho | [MP-AI](https://github.com/mathpr9-code/MP-AI) |
 | Plataformas | Framework para construir plataformas | este |
 | Segurança | Toda plataforma e agente: controles de P0 a P3, cada um com evidência | [matriz-seguranca](https://github.com/mathpr9-code/matriz-seguranca) |

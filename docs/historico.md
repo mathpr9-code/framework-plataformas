@@ -22,3 +22,4 @@ mudança entra aqui no mesmo commit.
 | 09/12/2026 | `17dd691` | Alinhamento com o Notion depois da revisão de 09/12 |
 | 09/12/2026 | (este commit) | Bloco de regras por fase em bloco de código, igual ao `referencia/AGENTS.md`, com teste que compara o texto |
 | 09/12/2026 | (este commit) | README: resumo em inglês cita as três camadas, o `PLATAFORMA.md` e o `docs/seguranca/` |
+| 09/12/2026 | (este commit) | README: chatbot sai da tabela da família; entra só como opção quando a plataforma tem um chatbot simples |
