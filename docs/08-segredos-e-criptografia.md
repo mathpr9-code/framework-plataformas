@@ -151,12 +151,14 @@ Todo commit deste repositório sai com a identidade do Matheus:
 - autor e committer: Matheus Pereira Ribeiro <247633548+mathpr9-code@users.noreply.github.com>
 - antes do primeiro commit da sessão, conferir com git config user.name e git config user.email;
   se estiver diferente, configurar no repositório com git config user.name e git config user.email
-- sem linha de co-autoria (Co-Authored-By), sem link de sessão e sem assinatura de
-  ferramenta na mensagem de commit nem na descrição de PR; o único nome no commit é o do autor;
+- co-autoria também no nome do Matheus: a mensagem termina com a linha
+  Co-Authored-By: Matheus Pereira Ribeiro <247633548+mathpr9-code@users.noreply.github.com>;
+  nenhum outro nome, nenhuma linha de co-autoria do agente, sem link de sessão e sem
+  assinatura de ferramenta, na mensagem de commit e na descrição de PR;
 - mensagem de commit em português, dizendo o que mudou e por quê.
 ```
 
-Conferência: `git log -5 --format='%an <%ae> | %s'` mostra o responsável como autor de todos os commits. Nenhum commit traz a linha `Co-Authored-By`.
+Conferência: `git log -5 --format='%an <%ae> | %s'` mostra o responsável como autor de todos os commits, e `git log -5 --format='%(trailers:key=Co-Authored-By)'` mostra só o responsável na linha `Co-Authored-By`.
 
 ## Escolha padrão — proposta
 
