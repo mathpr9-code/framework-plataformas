@@ -229,26 +229,42 @@ A skill de revisão organiza o roteiro da sessão; ela não transforma o agente 
 
 # Regras do framework — uma por fase
 
-Cada regra fica curta no `AGENTS.md` do projeto, com o arquivo que a prova; o como fica neste documento e nas regras de `.claude/rules/`. O bloco entra no passo 0.5 e é conferido no gate. Regra nova ou mudada aqui entra, no mesmo commit, em `referencia/AGENTS.md`.
+Cada regra fica curta no `AGENTS.md` do projeto, com o arquivo que a prova; o como fica neste documento e nas regras de `.claude/rules/`. O bloco entra no passo 0.5, copiado como está, e é conferido no gate. Regra nova ou mudada aqui entra, no mesmo commit, em `referencia/AGENTS.md`; o teste `tests/test_instrucoes.py` da referência compara os dois blocos.
 
-0. Etapa 0 antes de código: nada de tabela, tela ou rota antes do gate (`docs/plans/gate-0.md` assinado). Toda mudança termina com a releitura de `docs/FRAMEWORK.md`.
-1. Descoberta antes de construir: escopo, papéis, mapa de dados, operações críticas e modelo de ameaças (`docs/discovery/`, `docs/seguranca/modelo-de-ameacas.md`).
-2. A arquitetura mais simples que atende: cada peça do catálogo com por quê e ADR; o canvas é a fonte e o `PLATAFORMA.md` o resume (`docs/architecture/`).
-3. Cada peça ativa seções da Matriz (seção 3.11); as seções ativas e o status de cada controle ficam em `docs/seguranca/matriz.md`.
+```markdown
+## Regras do framework — uma por fase
+
+0. Etapa 0 antes de código: nada de tabela, tela ou rota antes do gate (`docs/plans/gate-0.md` assinado).
+   Toda mudança termina com a releitura de `docs/FRAMEWORK.md`.
+1. Descoberta antes de construir: escopo, papéis, mapa de dados, operações críticas e modelo de
+   ameaças (`docs/discovery/`, `docs/seguranca/modelo-de-ameacas.md`).
+2. A arquitetura mais simples que atende: cada peça do catálogo com por quê e ADR; o canvas é a
+   fonte e o `PLATAFORMA.md` o resume (`docs/architecture/`).
+3. Cada peça ativa seções da Matriz; as seções ativas e o status de cada controle ficam em
+   `docs/seguranca/matriz.md`.
 4. Dados: classificar e minimizar; dado pessoal ativa P; desenvolvimento e testes só com dado fictício.
-5. Banco: RLS em toda tabela exposta e negar por padrão; o teste de isolamento entre tenants existe antes da funcionalidade.
+5. Banco: RLS em toda tabela exposta e negar por padrão; o teste de isolamento entre tenants
+   existe antes da funcionalidade (`.claude/rules/banco.md`).
 6. Autenticação e autorização no servidor; o frontend não é barreira.
-7. API: validar por schema e devolver o mínimo; Server Action é endpoint público; transição de estado e valor calculados no servidor (Matriz S).
-8. Segredos: dotenvx com chaves no cofre; nunca ler `.env.keys` nem imprimir segredo; nenhum valor em documento ou commit.
+7. API: validar por schema e devolver o mínimo; Server Action é endpoint público; transição de
+   estado e valor calculados no servidor (`.claude/rules/api.md`, Matriz S).
+8. Segredos: dotenvx com chaves no cofre; nunca ler `.env.keys` nem imprimir segredo; nenhum valor
+   em documento ou commit.
 9. Criptografia: inventário por trecho, com plano de migração pós-quântica (Matriz H).
 10. Frontend e infraestrutura: headers, dependências fixas, secret scanning no pipeline.
 11. Todo erro vira teste na suíte antes da correção; suíte vermelha não publica.
-12. Testes ofensivos só no que é seu ou autorizado, em staging, com dado fictício; cada resultado vira evidência em `docs/seguranca/evidencias/`.
-13. Gate: revisão de segurança assinada em sessão separada da construção; todo P0 com evidência (`docs/seguranca/revisoes/`).
-14. Produção: logs sem segredo, runbook de incidente, restauração testada; reavaliação a cada mudança de permissão, integração ou operação de escrita.
+12. Testes ofensivos só no que é seu ou autorizado, em staging, com dado fictício; cada resultado
+    vira evidência em `docs/seguranca/evidencias/`.
+13. Gate: revisão de segurança assinada em sessão separada da construção; todo P0 com evidência
+    (`docs/seguranca/revisoes/`).
+14. Produção: logs sem segredo, runbook de incidente, restauração testada; reavaliação a cada
+    mudança de permissão, integração ou operação de escrita.
 15. Com IA: o desenho do agente segue o MP-AI; a seção K da Matriz é obrigatória.
-16. Commits: autor e co-autor (Co-Authored-By) do responsável; nenhum outro nome e sem link de sessão; mensagem em português dizendo o que e por quê.
-17. Instruções em três camadas desde o primeiro arquivo do projeto, até 200 linhas no que carrega sempre.
+16. Commits: autor e co-autor (Co-Authored-By) do responsável; nenhum outro nome e sem link de
+    sessão; mensagem em português dizendo o que e por quê.
+17. Instruções em três camadas desde o primeiro arquivo, até 200 linhas no que carrega sempre;
+    a conferência é `scripts/conferir_instrucoes.py`.
+```
 
 # 2. Fase 0 — Descoberta, escopo e risco
 

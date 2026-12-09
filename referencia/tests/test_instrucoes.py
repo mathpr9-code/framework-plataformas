@@ -81,18 +81,21 @@ def test_skills_so_o_responsavel_chama():
 
 
 def _bloco(texto: str) -> list[str]:
-    """Números das regras sob o título "Regras do framework — uma por fase", até o próximo título."""
-    m = re.search(r"^#+ Regras do framework — uma por fase$", texto, re.MULTILINE)
-    resto = texto[m.end():]
-    fim = re.search(r"^#", resto, re.MULTILINE)
-    return re.findall(r"^(\d{1,2})\. ", resto[: fim.start()] if fim else resto, re.MULTILINE)
+    """Itens do bloco "Regras do framework — uma por fase" (a última ocorrência do título), com o texto."""
+    titulos = list(re.finditer(r"^#+ Regras do framework — uma por fase$", texto, re.MULTILINE))
+    resto = texto[titulos[-1].end():]
+    fim = re.search(r"^(#|```)", resto, re.MULTILINE)
+    resto = resto[: fim.start()] if fim else resto
+    itens = re.split(r"^(?=\d{1,2}\. )", resto.strip(), flags=re.MULTILINE)
+    return [" ".join(i.split()) for i in itens if re.match(r"\d{1,2}\. ", i)]
 
 
 @pytest.mark.skipif(not FRAMEWORK.exists(), reason="fora do repositório do framework")
 def test_bloco_de_regras_igual_ao_do_framework():
     modelo = _bloco((RAIZ / "AGENTS.md").read_text(encoding="utf-8"))
     framework = _bloco(FRAMEWORK.read_text(encoding="utf-8"))
-    assert modelo == framework == [str(i) for i in range(18)]
+    assert [i.split(".")[0] for i in modelo] == [str(n) for n in range(18)]
+    assert modelo == framework
 
 
 def test_prova_de_bloqueio():
