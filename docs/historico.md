@@ -21,3 +21,4 @@ mudança entra aqui no mesmo commit.
 | 09/12/2026 | `94b7725` | Três camadas, documento único, PLATAFORMA.md, seção 16 de segurança, modelo de projeto em `referencia/`, canvas atualizado (plano `2026-12-09-plataformas-em-tres-camadas.md`) |
 | 09/12/2026 | `17dd691` | Alinhamento com o Notion depois da revisão de 09/12 |
 | 09/12/2026 | (este commit) | Bloco de regras por fase em bloco de código, igual ao `referencia/AGENTS.md`, com teste que compara o texto |
+| 09/12/2026 | (este commit) | README: resumo em inglês cita as três camadas, o `PLATAFORMA.md` e o `docs/seguranca/` |
