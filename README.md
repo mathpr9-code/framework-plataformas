@@ -38,7 +38,7 @@ Para plataformas com agente de IA, o desenho do agente segue o [MP-AI](https://g
 
 O framework leva do problema do cliente a uma plataforma publicada, numa linha só:
 
-1. **Preparar e desenhar** (Etapa 0): pasta, quadro, escopo, skills, questionamentos, estrutura com as instruções do agente de código em três camadas, modelos da Matriz e segredos, o desenho no canvas e a direção visual, com referências reais e o `DESIGN.md`.
+1. **Preparar e desenhar** (Etapa 0): pasta, quadro, escopo, skills, questionamentos, estrutura com as instruções do agente de código em três camadas, modelos da Matriz e segredos, o desenho no canvas e a direção visual, com referências reais, o `DESIGN.md` e cada tela aprovada antes num protótipo em HTML.
 2. **Descobrir** o que a plataforma faz, para quem, com quais dados e o que não pode dar errado (Fase 0).
 3. **Decidir a arquitetura** antes de construir: estilo, comunicação, filas, dados, linguagem e onde roda, cada escolha com por quê, para quê e o que a direciona (Fase 1).
 4. **Construir por fases**, com a segurança de cada fase feita nela, não no fim (Fases 2 a 8).

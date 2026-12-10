@@ -11,4 +11,6 @@
   tem algumas referências."
 - **O que muda:** passos 0.3 e 0.7b da Etapa 0; tabela dos quatro documentos; estrutura do repositório; Fase 7;
   regra 10 do bloco; `referencia/AGENTS.md` e `referencia/.claude/rules/frontend.md`; faixa do canvas; Fontes.
+- **Complemento (09/12/2026):** toda tela principal é aprovada antes num protótipo em HTML aberto no navegador,
+  parte por parte ("eu gosto de ver a tela"); Figma é opção. O aprovado fica em `docs/design/prototipos/`.
 - **Fica para depois:** a readaptação das outras plataformas que vêm em seguida.

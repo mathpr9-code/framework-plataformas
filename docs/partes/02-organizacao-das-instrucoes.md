@@ -58,6 +58,7 @@ plataforma/
     ├── pendencias.md         # o que está em aberto, com responsável
     ├── discovery/            # Fase 0
     ├── sources/              # material do cliente
+    ├── design/prototipos/    # telas em HTML aprovadas no passo 0.7b
     ├── architecture/
     │   ├── canvas.md
     │   ├── diagrams/         # canvas-plataforma.excalidraw.json (e o do agente, se houver IA)
