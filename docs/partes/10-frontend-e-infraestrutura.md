@@ -12,6 +12,7 @@
 - [ ] Não colocar token ou dado sensível em query string/URL.
 - [ ] Garantir HTTPS e redirect para HTTPS.
 - [ ] Revisar scripts e bibliotecas de terceiros.
+- [ ] Telas seguem o `DESIGN.md`; a Impeccable audita a interface (`/audit`) antes do gate.
 
 # 10. Fase 8 — Infraestrutura, Cloudflare, hosting e dependências
 

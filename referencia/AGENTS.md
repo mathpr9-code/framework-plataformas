@@ -47,7 +47,8 @@ cada controle está em `docs/seguranca/matriz.md`; o P0 e o P1 de cada parte do 
 8. Segredos: dotenvx com chaves no cofre; nunca ler `.env.keys` nem imprimir segredo; nenhum valor
    em documento ou commit.
 9. Criptografia: inventário por trecho, com plano de migração pós-quântica (Matriz H).
-10. Frontend e infraestrutura: headers, dependências fixas, secret scanning no pipeline.
+10. Frontend e infraestrutura: o visual segue o `DESIGN.md` do passo 0.7b; headers, dependências
+    fixas, secret scanning no pipeline.
 11. Todo erro vira teste na suíte antes da correção; suíte vermelha não publica.
 12. Testes ofensivos só no que é seu ou autorizado, em staging, com dado fictício; cada resultado
     vira evidência em `docs/seguranca/evidencias/`.
@@ -101,7 +102,8 @@ O agente:
 |---|---|
 | O framework inteiro | `docs/FRAMEWORK.md` |
 | A plataforma por dentro: peças, onde roda, dados, fronteiras, fluxos críticos, Matriz ativada | `PLATAFORMA.md` |
-| O produto (quem usa, marca, tom) e o visual, da skill Impeccable | `PRODUCT.md`, `DESIGN.md` |
+| O produto (quem usa, marca, tom), da skill Impeccable | `PRODUCT.md` |
+| O visual: direção, referências, tokens e o porquê (passo 0.7b) | `DESIGN.md` |
 | Vocabulário do domínio | `CONTEXT.md` |
 | Passo ativo, arquivos permitidos, critério, estado e plano citado | `docs/plano-ativo.json` |
 | Texto inteiro de cada plano aprovado; gate e handoff | `docs/plans/` |

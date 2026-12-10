@@ -37,7 +37,7 @@ plataforma/
 ├── AGENTS.md                 # regras de toda sessão e o mapa "Onde está cada coisa"
 ├── CLAUDE.md                 # @AGENTS.md e só o que é do Claude Code
 ├── PRODUCT.md                # o produto: quem usa, marca, tom, princípios (skill Impeccable)
-├── DESIGN.md                 # o visual: cores, tipografia, componentes (skill Impeccable, opcional)
+├── DESIGN.md                 # o visual: direção, referências, tokens e o porquê (passo 0.7b)
 ├── PLATAFORMA.md             # a plataforma: peças, onde roda, dados, fronteiras, Matriz ativada
 ├── CONTEXT.md                # vocabulário do domínio (passo 0.4)
 ├── .claude/
@@ -80,7 +80,7 @@ São quatro documentos diferentes, e nenhum deles é instrução: o agente os ab
 | Arquivo | Responde | Quem escreve | Quando nasce |
 | --- | --- | --- | --- |
 | `PRODUCT.md` | Para quem é o produto, a marca, o tom, os princípios | Skill Impeccable, com o responsável | Passo 0.2 |
-| `DESIGN.md` | Como a interface parece: cores, tipografia, componentes | Skill Impeccable | Quando a interface começa |
+| `DESIGN.md` | Como a interface parece: direção, referências, tokens e o porquê de cada um, o que não usar | Agente de código com as referências; o responsável escolhe a direção | Passo 0.7b, em toda plataforma com interface |
 | `PLATAFORMA.md` | O que a plataforma é por dentro: as peças de cada coluna do canvas e o porquê, onde roda e os ambientes, o modelo multi-tenant, as integrações, as fronteiras de confiança, as seções da Matriz ativadas e os ADRs | Agente de código, aprovado pelo responsável | v0 no passo 0.2; completo no 0.7; atualizado a cada ADR |
 | `CONTEXT.md` | O vocabulário do domínio | `/grill-me`, com o cliente | Passo 0.4 |
 
@@ -135,7 +135,8 @@ Cada regra fica curta no `AGENTS.md` do projeto, com o arquivo que a prova; o co
 8. Segredos: dotenvx com chaves no cofre; nunca ler `.env.keys` nem imprimir segredo; nenhum valor
    em documento ou commit.
 9. Criptografia: inventário por trecho, com plano de migração pós-quântica (Matriz H).
-10. Frontend e infraestrutura: headers, dependências fixas, secret scanning no pipeline.
+10. Frontend e infraestrutura: o visual segue o `DESIGN.md` do passo 0.7b; headers, dependências
+    fixas, secret scanning no pipeline.
 11. Todo erro vira teste na suíte antes da correção; suíte vermelha não publica.
 12. Testes ofensivos só no que é seu ou autorizado, em staging, com dado fictício; cada resultado
     vira evidência em `docs/seguranca/evidencias/`.

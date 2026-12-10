@@ -38,7 +38,7 @@ Para plataformas com agente de IA, o desenho do agente segue o [MP-AI](https://g
 
 O framework leva do problema do cliente a uma plataforma publicada, numa linha só:
 
-1. **Preparar e desenhar** (Etapa 0): pasta, quadro, escopo, skills, questionamentos, estrutura com as instruções do agente de código em três camadas, modelos da Matriz e segredos, e o desenho no canvas.
+1. **Preparar e desenhar** (Etapa 0): pasta, quadro, escopo, skills, questionamentos, estrutura com as instruções do agente de código em três camadas, modelos da Matriz e segredos, o desenho no canvas e a direção visual, com referências reais e o `DESIGN.md`.
 2. **Descobrir** o que a plataforma faz, para quem, com quais dados e o que não pode dar errado (Fase 0).
 3. **Decidir a arquitetura** antes de construir: estilo, comunicação, filas, dados, linguagem e onde roda, cada escolha com por quê, para quê e o que a direciona (Fase 1).
 4. **Construir por fases**, com a segurança de cada fase feita nela, não no fim (Fases 2 a 8).
@@ -94,7 +94,7 @@ Cada fase tem a sua parte da Matriz de Segurança. A segurança não espera a Fa
 
 | Momento | O que decide ou constrói | Documento |
 | --- | --- | --- |
-| Etapa 0 | Pasta e quadro, escopo, skills, questionamentos, estrutura do repositório, segredos e desenho no canvas | [01](docs/partes/01-etapa-0.md), [02](docs/partes/02-organizacao-das-instrucoes.md) |
+| Etapa 0 | Pasta e quadro, escopo, skills, questionamentos, estrutura do repositório, segredos, desenho no canvas e direção visual (`DESIGN.md`) | [01](docs/partes/01-etapa-0.md), [02](docs/partes/02-organizacao-das-instrucoes.md) |
 | Fase 0 · Descoberta | Escopo, dados, risco, modelo de ameaças e o que não pode dar errado | [03](docs/partes/03-descoberta.md) |
 | Fase 1 · Arquitetura | Estilo, comunicação, filas, multi-tenant, cache, stack, onde roda, fluxos de negócio e fronteiras de confiança | [04](docs/partes/04-arquitetura.md), [05](docs/partes/05-stack-e-onde-roda.md), [06](docs/partes/06-canvas-e-seguranca-por-decisao.md) |
 | Fases 2 e 3 · Dados e banco | Privacidade, classificação de dados, roles e RLS | [07](docs/partes/07-dados-banco-e-rls.md) |

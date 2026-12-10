@@ -33,6 +33,10 @@ Instruções do agente de código e documentos do projeto, conferidos em 09/12/2
 
 - [Memória e instruções do Claude Code](https://code.claude.com/docs/en/memory) e [skills](https://code.claude.com/docs/en/skills), Anthropic — tamanho do `CLAUDE.md`, regras com `paths:`, leitura do `AGENTS.md`, `/doctor prompt-audit`
 - [AGENTS.md](https://agents.md/) — formato aberto para instruções de agentes de código
-- [Impeccable](https://github.com/pbakaus/impeccable), Paul Bakaus — `PRODUCT.md` e `DESIGN.md`
+- [Impeccable](https://github.com/pbakaus/impeccable), Paul Bakaus — `PRODUCT.md` e auditoria de interface
+- [interface-design](https://github.com/Dammyjay93/interface-design) — telas operacionais e memória das decisões em `system.md`
+- [DESIGN.md](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/), Google Labs — formato aberto de design system para agentes
+- [Mobbin MCP](https://mobbin.com/mcp) e [Refero MCP](https://www.producthunt.com/p/refero/refero-mcp) — referências de telas reais para o agente
+- [Claude Design](https://claude.com/blog/claude-design-stays-on-brand-for-daily-work), Anthropic — exploração de direções e `/design-sync` com o Claude Code
 - [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), OWASP
 - [Matriz de Segurança](https://github.com/mathpr9-code/matriz-seguranca) — controles, modelos e cobertura

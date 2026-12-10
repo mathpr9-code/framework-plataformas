@@ -62,7 +62,7 @@ FAIXAS = [
      "P LGPD · Q admin · R testes ofensivos · S regras de negócio · T plano da revisão · L resultado"),
     ("Instruções e registro", "#4338ca",
      "AGENTS.md (regras por fase), importado pelo CLAUDE.md · .claude/rules: a Matriz por coluna, com paths: · "
-     "PLATAFORMA.md resume este quadro · PRODUCT.md e DESIGN.md (Impeccable) · docs/seguranca: matriz, ameaças, "
+     "PLATAFORMA.md resume este quadro · PRODUCT.md (Impeccable) · DESIGN.md: direção visual e referências (0.7b) · docs/seguranca: matriz, ameaças, "
      "evidências e revisões, com os modelos do repositório matriz-seguranca"),
     ("Testes ofensivos", VERMELHO_ESCURO,
      "TestSprite (funcional e API) · Gobuster (rotas, arquivos e subdomínios expostos) · Burp Suite ou ZAP (sessão, "

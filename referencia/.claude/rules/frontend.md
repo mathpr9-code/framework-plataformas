@@ -9,8 +9,8 @@ paths:
 
 # Frontend e navegador — Fase 7 · Matriz G, B
 
-Ajuste os `paths:` à estrutura do projeto. O visual segue o `DESIGN.md` e o produto o `PRODUCT.md` (skill
-Impeccable); a segurança segue estas regras.
+Ajuste os `paths:` à estrutura do projeto. O visual segue o `DESIGN.md` (passo 0.7b) e o produto o `PRODUCT.md`;
+tela operacional pela skill interface-design, auditoria pela Impeccable; a segurança segue estas regras.
 
 - Nenhuma chave privada no código que vai para o navegador (B-01); chamada a API paga passa pelo backend (B-17).
 - Nada de HTML vindo de dado sem sanitização (G-02); CSP como camada extra, não como única defesa.

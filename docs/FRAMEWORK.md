@@ -97,20 +97,21 @@ As peças das colunas 1 Usuários, 2 Frontend, 3 Borda, 4 Backend, 6 Dados e 7 I
 | --- | --- | --- | --- |
 | 0.1 Pasta e quadro | Criar a pasta do projeto, abrir no VS Code, copiar o template para `docs/architecture/diagrams/` | Responsável | Pasta versionada no Git com o quadro dentro |
 | 0.2 Escopo | Dizer o que é o projeto e se terá agente de IA (dois quadros). Preencher a faixa da plataforma em rascunho | Responsável | Faixa da plataforma; `PRODUCT.md` v0 (skill Impeccable); `PLATAFORMA.md` v0 |
-| 0.3 Skills | Instalar as skills do Matt e a Impeccable e rodar `/setup-matt-pocock-skills`; acrescentar as skills do projeto (`revisao-seguranca`, `pre-deploy`, `testes-ofensivos`, modelo em `referencia/`) | Responsável mais agente de código | Skills instaladas; bloco "Agent skills" no `AGENTS.md`; `docs/agents/` |
+| 0.3 Skills | Instalar as skills do Matt, a Impeccable e, com interface, a interface-design, e rodar `/setup-matt-pocock-skills`; acrescentar as skills do projeto (`revisao-seguranca`, `pre-deploy`, `testes-ofensivos`, modelo em `referencia/`) | Responsável mais agente de código | Skills instaladas; bloco "Agent skills" no `AGENTS.md`; `docs/agents/` |
 | 0.4 Questionamentos | Rodar `/grill-me` (ou `/grill-with-docs`) sobre o escopo, cobrindo o que a Fase 0 pede: dados, papéis, operações críticas, operações longas, integrações, riscos | Agente pergunta, responsável e cliente respondem | `docs/discovery/`; vocabulário em `CONTEXT.md` |
 | 0.5 Pastas | Criar a estrutura do repositório e exportar este framework para `docs/FRAMEWORK.md`; montar as instruções em três camadas, antes de qualquer outro arquivo do projeto (ver "Organização das instruções — passo 0.5"): `AGENTS.md` com o bloco "Regras do framework — uma por fase" e o mapa, `CLAUDE.md` com `@AGENTS.md` na primeira linha, `.claude/rules/` com `paths:`, `docs/plans/`, `docs/decisoes/`, `docs/historico.md` e `docs/pendencias.md`, até 200 linhas somando o que carrega sempre; copiar os modelos da Matriz para `docs/seguranca/` (seção 16); configurar os segredos: projeto no gerenciador de segredos, `.env` cifrado com dotenvx e `.env.keys` fora da pasta (seção 8.1) | Agente de código, com o responsável nos segredos | Árvore de pastas; `AGENTS.md` importado pelo `CLAUDE.md`, com as regras de segredos e de commits (autor e co-autor do responsável); `docs/seguranca/` com a versão da Matriz anotada; `.env` cifrado no Git e inventário de segredos sem valores; `scripts/conferir_instrucoes.py` verde |
 | 0.6 Dados | Classificar os dados (Fase 2) e montar o inventário de segredos (8.1) | Responsável mais agente | `docs/sources/`; `docs/seguranca/inventario-segredos.md`, sem valores |
 | 0.7 Desenho | O agente preenche o quadro com o prompt da seção 3.10; o responsável abre, move as caixas e corrige | Agente desenha, responsável aprova | Quadro com uma peça por coluna, onde roda, Matriz ativada, segurança por coluna e setas com ponto de autorização; `docs/architecture/canvas.md`; `PLATAFORMA.md` com as peças escolhidas; seções ativadas em `docs/seguranca/matriz.md`; modelo de ameaças por fronteira; P0 e P1 das seções ativas nas regras de `.claude/rules/` |
+| 0.7b Direção visual | Com interface, antes de qualquer tela: buscar de 3 a 5 referências reais do domínio (Mobbin ou Refero por MCP, ou capturas que o responsável traz), separando marketing de operação (painel, vendas, cadastro, relatório); propor duas ou três direções, no Claude Design quando houver; escolher uma direção e um elemento de assinatura | Agente busca e propõe, responsável escolhe | `DESIGN.md` com a direção, os tokens e o porquê de cada um, as referências e o que não usar |
 | 0.8 Registro | Um ADR por escolha material; plano por fases | Agente | `docs/architecture/decisions/`, `docs/plans/` |
 | 0.9 Testes antes do código | Testes de isolamento entre tenants e os testes de arquitetura da seção 11.1 que as peças escolhidas exigem | Agente | `tests/`, `tests/error_suite/` |
 | 0.10 Gate | Revisão do dono e do revisor de segurança, com a Matriz | Responsável, em duas sessões | `docs/plans/gate-0.md` assinado; `docs/seguranca/revisoes/AAAA-MM-DD-gate-0.md` no modelo da Matriz |
 
-Por que nessa ordem: o escopo decide qual quadro entra; as skills vêm antes dos questionamentos porque o `/grill-me` é uma delas; os questionamentos definem o vocabulário e o conteúdo das pastas; o desenho vem por último porque estilo, fila, banco e deploy dependem do que foi descoberto sobre dados e operações.
+Por que nessa ordem: o escopo decide qual quadro entra; as skills vêm antes dos questionamentos porque o `/grill-me` é uma delas; os questionamentos definem o vocabulário e o conteúdo das pastas; o desenho vem por último porque estilo, fila, banco e deploy dependem do que foi descoberto sobre dados e operações. A direção visual vem logo depois do desenho e antes do registro: ela depende do produto e de quem usa, já conhecidos, e precisa estar no `DESIGN.md` antes da primeira tela.
 
 Alinhamento com o setup do Matt: no `/setup-matt-pocock-skills`, responda com o issue tracker do projeto (ou arquivos locais) e com `CONTEXT.md` como documento de vocabulário de domínio.
 
-A skill Impeccable escreve o `PRODUCT.md` (quem usa, marca, tom, princípios) e, quando a interface começa, o `DESIGN.md`. O `PLATAFORMA.md` é outro documento: diz o que a plataforma é por dentro (seção "Organização das instruções — passo 0.5").
+A skill Impeccable escreve o `PRODUCT.md` (quem usa, marca, tom, princípios). O `DESIGN.md` nasce no passo 0.7b, das referências e da direção escolhida, no formato aberto do Google Stitch (tokens com o porquê de cada um); sem ele, o agente volta ao padrão e toda plataforma fica com a mesma cara. As telas operacionais seguem a skill interface-design, que guarda as decisões de tela em `.interface-design/system.md`; o que muda token ou direção volta para o `DESIGN.md`, que é a fonte. A Impeccable fica com as páginas de marketing e audita a interface antes do gate. O `PLATAFORMA.md` é outro documento: diz o que a plataforma é por dentro (seção "Organização das instruções — passo 0.5").
 
 > ✍️ Todo commit do projeto sai no nome do responsável, como autor e na linha de co-autoria (Co-Authored-By); nenhum outro nome, nenhuma co-autoria de ferramenta. A regra entra no `AGENTS.md`, que o `CLAUDE.md` importa, no passo 0.5, antes do primeiro commit, junto da regra de segredos. O bloco, o porquê e a conferência estão na seção 8.1, "Identidade dos commits".
 
@@ -153,7 +154,7 @@ plataforma/
 ├── AGENTS.md                 # regras de toda sessão e o mapa "Onde está cada coisa"
 ├── CLAUDE.md                 # @AGENTS.md e só o que é do Claude Code
 ├── PRODUCT.md                # o produto: quem usa, marca, tom, princípios (skill Impeccable)
-├── DESIGN.md                 # o visual: cores, tipografia, componentes (skill Impeccable, opcional)
+├── DESIGN.md                 # o visual: direção, referências, tokens e o porquê (passo 0.7b)
 ├── PLATAFORMA.md             # a plataforma: peças, onde roda, dados, fronteiras, Matriz ativada
 ├── CONTEXT.md                # vocabulário do domínio (passo 0.4)
 ├── .claude/
@@ -196,7 +197,7 @@ São quatro documentos diferentes, e nenhum deles é instrução: o agente os ab
 | Arquivo | Responde | Quem escreve | Quando nasce |
 | --- | --- | --- | --- |
 | `PRODUCT.md` | Para quem é o produto, a marca, o tom, os princípios | Skill Impeccable, com o responsável | Passo 0.2 |
-| `DESIGN.md` | Como a interface parece: cores, tipografia, componentes | Skill Impeccable | Quando a interface começa |
+| `DESIGN.md` | Como a interface parece: direção, referências, tokens e o porquê de cada um, o que não usar | Agente de código com as referências; o responsável escolhe a direção | Passo 0.7b, em toda plataforma com interface |
 | `PLATAFORMA.md` | O que a plataforma é por dentro: as peças de cada coluna do canvas e o porquê, onde roda e os ambientes, o modelo multi-tenant, as integrações, as fronteiras de confiança, as seções da Matriz ativadas e os ADRs | Agente de código, aprovado pelo responsável | v0 no passo 0.2; completo no 0.7; atualizado a cada ADR |
 | `CONTEXT.md` | O vocabulário do domínio | `/grill-me`, com o cliente | Passo 0.4 |
 
@@ -251,7 +252,8 @@ Cada regra fica curta no `AGENTS.md` do projeto, com o arquivo que a prova; o co
 8. Segredos: dotenvx com chaves no cofre; nunca ler `.env.keys` nem imprimir segredo; nenhum valor
    em documento ou commit.
 9. Criptografia: inventário por trecho, com plano de migração pós-quântica (Matriz H).
-10. Frontend e infraestrutura: headers, dependências fixas, secret scanning no pipeline.
+10. Frontend e infraestrutura: o visual segue o `DESIGN.md` do passo 0.7b; headers, dependências
+    fixas, secret scanning no pipeline.
 11. Todo erro vira teste na suíte antes da correção; suíte vermelha não publica.
 12. Testes ofensivos só no que é seu ou autorizado, em staging, com dado fictício; cada resultado
     vira evidência em `docs/seguranca/evidencias/`.
@@ -1005,6 +1007,7 @@ Uma linha por segredo, sem o valor:
 - [ ] Não colocar token ou dado sensível em query string/URL.
 - [ ] Garantir HTTPS e redirect para HTTPS.
 - [ ] Revisar scripts e bibliotecas de terceiros.
+- [ ] Telas seguem o `DESIGN.md`; a Impeccable audita a interface (`/audit`) antes do gate.
 
 # 10. Fase 8 — Infraestrutura, Cloudflare, hosting e dependências
 
@@ -1261,6 +1264,10 @@ Instruções do agente de código e documentos do projeto, conferidos em 09/12/2
 
 - [Memória e instruções do Claude Code](https://code.claude.com/docs/en/memory) e [skills](https://code.claude.com/docs/en/skills), Anthropic — tamanho do `CLAUDE.md`, regras com `paths:`, leitura do `AGENTS.md`, `/doctor prompt-audit`
 - [AGENTS.md](https://agents.md/) — formato aberto para instruções de agentes de código
-- [Impeccable](https://github.com/pbakaus/impeccable), Paul Bakaus — `PRODUCT.md` e `DESIGN.md`
+- [Impeccable](https://github.com/pbakaus/impeccable), Paul Bakaus — `PRODUCT.md` e auditoria de interface
+- [interface-design](https://github.com/Dammyjay93/interface-design) — telas operacionais e memória das decisões em `system.md`
+- [DESIGN.md](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/), Google Labs — formato aberto de design system para agentes
+- [Mobbin MCP](https://mobbin.com/mcp) e [Refero MCP](https://www.producthunt.com/p/refero/refero-mcp) — referências de telas reais para o agente
+- [Claude Design](https://claude.com/blog/claude-design-stays-on-brand-for-daily-work), Anthropic — exploração de direções e `/design-sync` com o Claude Code
 - [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), OWASP
 - [Matriz de Segurança](https://github.com/mathpr9-code/matriz-seguranca) — controles, modelos e cobertura

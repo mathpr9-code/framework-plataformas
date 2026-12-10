@@ -23,3 +23,4 @@ mudança entra aqui no mesmo commit.
 | 09/12/2026 | (este commit) | Bloco de regras por fase em bloco de código, igual ao `referencia/AGENTS.md`, com teste que compara o texto |
 | 09/12/2026 | (este commit) | README: resumo em inglês cita as três camadas, o `PLATAFORMA.md` e o `docs/seguranca/` |
 | 09/12/2026 | (este commit) | README: chatbot sai da tabela da família; entra só como opção quando a plataforma tem um chatbot simples |
+| 09/12/2026 | (este commit) | Direção visual na Etapa 0 (passo 0.7b): referências reais, direção escolhida e `DESIGN.md` obrigatório com interface; interface-design nas telas operacionais, Impeccable no `PRODUCT.md` e na auditoria; regra 10, modelo, canvas e Fontes; Notion no mesmo dia |

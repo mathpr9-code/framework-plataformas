@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 LIMITE_LINHAS = 200
-OPCIONAIS = {"DESIGN.md"}  # o DESIGN.md da skill Impeccable é opcional
+OPCIONAIS = {"DESIGN.md"}  # o DESIGN.md nasce no passo 0.7b, em toda plataforma com interface
 NASCEM_DEPOIS = {"PRODUCT.md", "CONTEXT.md", "docs/FRAMEWORK.md"}  # passos 0.2, 0.4 e 0.5
 SEGURANCA = ["docs/seguranca/matriz.md", "docs/seguranca/modelo-de-ameacas.md", "docs/seguranca/inventario-segredos.md"]
 MARCADOR = "MODELO-PENDENTE"
