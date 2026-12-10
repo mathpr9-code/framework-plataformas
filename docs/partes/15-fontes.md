@@ -33,6 +33,7 @@ Instruções do agente de código e documentos do projeto, conferidos em 09/12/2
 
 - [Memória e instruções do Claude Code](https://code.claude.com/docs/en/memory) e [skills](https://code.claude.com/docs/en/skills), Anthropic — tamanho do `CLAUDE.md`, regras com `paths:`, leitura do `AGENTS.md`, `/doctor prompt-audit`
 - [AGENTS.md](https://agents.md/) — formato aberto para instruções de agentes de código
+- [Skills for Real Engineers](https://github.com/mattpocock/skills), Matt Pocock — `/setup-matt-pocock-skills`, `/grill-me` e `/grill-with-docs` (passos 0.3 e 0.4)
 - [Impeccable](https://github.com/pbakaus/impeccable), Paul Bakaus — `PRODUCT.md` e auditoria de interface
 - [interface-design](https://github.com/Dammyjay93/interface-design) — telas operacionais e memória das decisões em `system.md`
 - [DESIGN.md](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/), Google Labs — formato aberto de design system para agentes

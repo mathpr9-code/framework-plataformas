@@ -25,3 +25,4 @@ mudança entra aqui no mesmo commit.
 | 09/12/2026 | (este commit) | README: chatbot sai da tabela da família; entra só como opção quando a plataforma tem um chatbot simples |
 | 09/12/2026 | (este commit) | Direção visual na Etapa 0 (passo 0.7b): referências reais, direção escolhida e `DESIGN.md` obrigatório com interface; interface-design nas telas operacionais, Impeccable no `PRODUCT.md` e na auditoria; regra 10, modelo, canvas e Fontes; Notion no mesmo dia |
 | 09/12/2026 | (este commit) | Passo 0.7b: cada tela principal aprovada antes num protótipo em HTML (Figma opcional), guardado em `docs/design/prototipos/`; Notion no mesmo dia |
+| 09/12/2026 | (este commit) | Passo 0.3 e Fontes: skills do Matt Pocock com o link do repositório oficial; Notion no mesmo dia |
