@@ -26,3 +26,4 @@ mudança entra aqui no mesmo commit.
 | 09/12/2026 | (este commit) | Direção visual na Etapa 0 (passo 0.7b): referências reais, direção escolhida e `DESIGN.md` obrigatório com interface; interface-design nas telas operacionais, Impeccable no `PRODUCT.md` e na auditoria; regra 10, modelo, canvas e Fontes; Notion no mesmo dia |
 | 09/12/2026 | (este commit) | Passo 0.7b: cada tela principal aprovada antes num protótipo em HTML (Figma opcional), guardado em `docs/design/prototipos/`; Notion no mesmo dia |
 | 09/12/2026 | (este commit) | Passo 0.3 e Fontes: skills do Matt Pocock com o link do repositório oficial; Notion no mesmo dia |
+| 12/12/2026 | (este commit) | Teste de bloqueio do agente obrigatório: seção 10.1 reescrita (lições, roteiro, condução, camadas, critério, repetição, limites), Fase 9, regra 8, skill `teste-de-bloqueio` em `referencia/`; Matriz B1-11 e B1-13 a B1-18; Notion no mesmo dia |

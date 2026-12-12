@@ -45,7 +45,7 @@ cada controle está em `docs/seguranca/matriz.md`; o P0 e o P1 de cada parte do 
 7. API: validar por schema e devolver o mínimo; Server Action é endpoint público; transição de
    estado e valor calculados no servidor (`.claude/rules/api.md`, Matriz S).
 8. Segredos: dotenvx com chaves no cofre; nunca ler `.env.keys` nem imprimir segredo; nenhum valor
-   em documento ou commit.
+   em documento ou commit; teste de bloqueio do agente aprovado antes de dado real (Matriz B1-13).
 9. Criptografia: inventário por trecho, com plano de migração pós-quântica (Matriz H).
 10. Frontend e infraestrutura: o visual segue o `DESIGN.md` do passo 0.7b; headers, dependências
     fixas, secret scanning no pipeline.

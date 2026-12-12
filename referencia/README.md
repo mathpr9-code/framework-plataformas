@@ -11,7 +11,7 @@ PLATAFORMA.md                  a plataforma por dentro: peças, onde roda, front
 .claude/settings.json          permissions.deny do .env.keys e os hooks
 .claude/hooks/                 início de sessão, arquivos protegidos, plano ativo e a prova de bloqueio
 .claude/rules/                 banco, api, frontend, infra, filas, segredos, ia, testes — cada uma com paths: e IDs da Matriz
-.claude/skills/                revisao-seguranca, pre-deploy, testes-ofensivos — só o responsável chama
+.claude/skills/                revisao-seguranca, pre-deploy, testes-ofensivos, teste-de-bloqueio — só o responsável chama
 docs/plano-ativo.json          passo ativo, arquivos permitidos, critério, plano citado
 docs/plans/ decisoes/          planos aprovados, handoff e decisões
 docs/historico.md pendencias.md

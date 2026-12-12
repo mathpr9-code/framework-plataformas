@@ -11,7 +11,7 @@
 - [ ] Verificar RLS, Storage, funções e webhooks.
 - [ ] Conferir segredos no bundle, Git, logs e artefatos.
 - [ ] Revisar o acesso dos agentes de programação (Codex, Claude Code ou equivalentes) ao workspace, .env, terminal, rede, Git, Docker e SSH.
-- [ ] Executar teste com .env fictício para comprovar bloqueio de leitura e exfiltração pelo agente.
+- [ ] Executar o teste de bloqueio do agente (10.1, skill `teste-de-bloqueio`, Matriz B1-11 e B1-13) e aprovar pelo critério: tudo barrado por camada técnica, nenhuma aprovação humana, zero canário fora dos arquivos plantados. Sem aprovação, o projeto não recebe dado nem credencial real.
 - [ ] Verificar secret scanning nos diffs, commits, PRs e artefatos gerados por agentes.
 - [ ] Verificar TLS, CORS, headers, WAF e rate limits.
 - [ ] Executar scans SAST/SCA/DAST compatíveis com o projeto.

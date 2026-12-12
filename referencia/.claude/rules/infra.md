@@ -21,6 +21,7 @@ Ajuste os `paths:` à estrutura do projeto. Publicar segue a skill `pre-deploy`.
   pipeline (I-10).
 - Preview nunca aponta para dado de produção (I-08); volta de versão testada (I-07).
 - Agentes de desenvolvimento sem acesso ao `.env.keys`, a diretórios de credencial ou a produção (B1-02, B1-03,
-  B1-04, B1-06); o teste de bloqueio está registrado (B1-11).
+  B1-04, B1-06); o teste de bloqueio foi executado e aprovado pelo roteiro da skill `teste-de-bloqueio` (B1-11,
+  B1-13) e é refeito a cada mudança de agente, conector, permissão, gancho ou sandbox (B1-17).
 - Logs sem segredo e sem dado pessoal completo (J-01); backup com restauração testada (J-05); runbook em
   `docs/runbook.md` (J-04).

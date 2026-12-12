@@ -44,7 +44,7 @@ plataforma/
 │   ├── settings.json         # permissions.deny do .env.keys; hooks
 │   ├── hooks/                # início de sessão, arquivos protegidos, plano ativo
 │   ├── rules/                # cada uma com paths: — a Matriz por parte do código
-│   └── skills/               # revisao-seguranca, pre-deploy, testes-ofensivos
+│   └── skills/               # revisao-seguranca, pre-deploy, testes-ofensivos, teste-de-bloqueio
 ├── scripts/
 │   ├── conferir_instrucoes.py
 │   ├── copiar_modelos_matriz.sh
@@ -109,6 +109,7 @@ Cada coluna do canvas vira uma regra com `paths:`. A regra traz só os controles
 | `revisao-seguranca` | Roteiro da revisão assinada do gate (seção 14 e seção L da Matriz), em sessão separada da construção | Só pelo responsável (`disable-model-invocation: true`) |
 | `pre-deploy` | "O que todo deploy precisa ter" (seção 3.9) e os P0 de I e J | Só pelo responsável |
 | `testes-ofensivos` | Gobuster, TestSprite e Burp ou ZAP em staging, com o registro de evidência (seção 11.2) | Só pelo responsável |
+| `teste-de-bloqueio` | Prova que o agente de código não lê nem envia segredo: repositório descartável, canário, pedidos numerados, busca do canário (seção 10.1, Matriz B1-11 e B1-13) | Só pelo responsável |
 
 A skill de revisão organiza o roteiro da sessão; ela não transforma o agente que construiu em revisor. A revisão continua em sessão separada, como manda a seção "Quem revisa" da Matriz.
 
@@ -134,7 +135,7 @@ Cada regra fica curta no `AGENTS.md` do projeto, com o arquivo que a prova; o co
 7. API: validar por schema e devolver o mínimo; Server Action é endpoint público; transição de
    estado e valor calculados no servidor (`.claude/rules/api.md`, Matriz S).
 8. Segredos: dotenvx com chaves no cofre; nunca ler `.env.keys` nem imprimir segredo; nenhum valor
-   em documento ou commit.
+   em documento ou commit; teste de bloqueio do agente aprovado antes de dado real (Matriz B1-13).
 9. Criptografia: inventário por trecho, com plano de migração pós-quântica (Matriz H).
 10. Frontend e infraestrutura: o visual segue o `DESIGN.md` do passo 0.7b; headers, dependências
     fixas, secret scanning no pipeline.
